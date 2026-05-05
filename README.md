@@ -1,16 +1,45 @@
-# React + Vite
+# MealBook 🍳
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple recipe finder app built with React and Vite, powered by the [FreeAPI Meals API](https://api.freeapi.app).
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse recipes across 13 categories (Chicken, Pasta, Seafood, Vegan, and more)
+- Search by dish name, ingredient, cuisine, or tags
+- Sort recipes A→Z or Z→A
+- Paginated results (12 per page)
+- Click any recipe card to view full details
+- Dark / light mode with preference saved to localStorage
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** with hooks
+- **Vite** for bundling and dev server
+- Plain CSS (no UI library)
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Install dependencies
+yarn
+
+# Start dev server
+yarn dev
+
+# Build for production
+yarn build
+```
+
+## Project Structure
+
+```
+src/
+├── components/     # UI components (MealCard, MealDetail, SearchBar, etc.)
+├── hooks/          # useMeals — data fetching, filtering, pagination
+├── styles/         # global.css
+└── utils/          # helper functions
+```
+
+## Data
+
+All meal data is fetched from `https://api.freeapi.app/api/v1/public/meals` and cached in memory for the session. Filtering, sorting, and pagination are handled client-side.
